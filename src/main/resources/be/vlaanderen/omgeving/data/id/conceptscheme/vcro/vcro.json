@@ -236,34 +236,6 @@
         "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro/procedurekenmerken"
     },
     {
-        "id": "https://data.omgeving.vlaanderen.be/id/concept/vcro/voorbeeld",
-        "_type": [
-            "http://www.w3.org/2004/02/skos/core#Concept"
-        ],
-        "definition": "TODO: voorbeeldconcept; vervang door de eigenlijke concepten.",
-        "inScheme": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro",
-        "code": "voorbeeld",
-        "note": [
-            "TODO: voorbeeldconcept; vervang door de eigenlijke concepten."
-        ],
-        "prefLabel": "voorbeeldconcept",
-        "topConceptOf": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro"
-    },
-    {
-        "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro",
-        "_type": [
-            "http://www.w3.org/2004/02/skos/core#ConceptScheme"
-        ],
-        "definition": "TODO: definitie van het conceptschema vcro.",
-        "hasTopConcept": [
-            "https://data.omgeving.vlaanderen.be/id/concept/vcro/voorbeeld"
-        ],
-        "note": [
-            "TODO: definitie van het conceptschema vcro."
-        ],
-        "prefLabel": "conceptschema vcro"
-    },
-    {
         "id": "https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro/procedurekenmerken",
         "_type": [
             "http://www.w3.org/2004/02/skos/core#ConceptScheme"

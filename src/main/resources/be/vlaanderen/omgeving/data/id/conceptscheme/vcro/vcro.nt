@@ -122,13 +122,6 @@
 <https://data.omgeving.vlaanderen.be/id/concept/vcro/procedurekenmerken/verscherpte-natuurtoets> <http://www.w3.org/2004/02/skos/core#note> "Een verplichte beoordeling die onderzoekt of een vergunningsplichtige activiteit onvermijdbare en onherstelbare schade kan veroorzaken aan de natuurlijke kenmerken van een gebied binnen het Vlaams Ecologisch Netwerk."@nl .
 <https://data.omgeving.vlaanderen.be/id/concept/vcro/procedurekenmerken/verscherpte-natuurtoets> <http://www.w3.org/2004/02/skos/core#prefLabel> "Verscherpte natuurtoets"@nl .
 <https://data.omgeving.vlaanderen.be/id/concept/vcro/procedurekenmerken/verscherpte-natuurtoets> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro/procedurekenmerken> .
-<https://data.omgeving.vlaanderen.be/id/concept/vcro/voorbeeld> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#Concept> .
-<https://data.omgeving.vlaanderen.be/id/concept/vcro/voorbeeld> <http://www.w3.org/2004/02/skos/core#definition> "TODO: voorbeeldconcept; vervang door de eigenlijke concepten."@nl .
-<https://data.omgeving.vlaanderen.be/id/concept/vcro/voorbeeld> <http://www.w3.org/2004/02/skos/core#inScheme> <https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro> .
-<https://data.omgeving.vlaanderen.be/id/concept/vcro/voorbeeld> <http://www.w3.org/2004/02/skos/core#notation> "voorbeeld" .
-<https://data.omgeving.vlaanderen.be/id/concept/vcro/voorbeeld> <http://www.w3.org/2004/02/skos/core#note> "TODO: voorbeeldconcept; vervang door de eigenlijke concepten."@nl .
-<https://data.omgeving.vlaanderen.be/id/concept/vcro/voorbeeld> <http://www.w3.org/2004/02/skos/core#prefLabel> "voorbeeldconcept"@nl .
-<https://data.omgeving.vlaanderen.be/id/concept/vcro/voorbeeld> <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro> .
 <https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro/procedurekenmerken> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
 <https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro/procedurekenmerken> <http://www.w3.org/2004/02/skos/core#definition> "Kenmerken van de procedure van een ruimtelijk plan."@nl .
 <https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro/procedurekenmerken> <http://www.w3.org/2004/02/skos/core#hasTopConcept> <https://data.omgeving.vlaanderen.be/id/concept/vcro/procedurekenmerken/bevat-planologische-compensatie> .
@@ -151,8 +144,3 @@
 <https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro/procedurekenmerken> <http://www.w3.org/2004/02/skos/core#note> "Voorheen benoemd als voorkomende gevallen."@nl .
 <https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro/procedurekenmerken> <http://www.w3.org/2004/02/skos/core#prefLabel> "procedurekenmerken"@nl .
 <https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro/procedurekenmerken> <http://www.w3.org/2004/02/skos/core#scopeNote> "Voorheen benoemd als voorkomende gevallen."@nl .
-<https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2004/02/skos/core#ConceptScheme> .
-<https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro> <http://www.w3.org/2004/02/skos/core#definition> "TODO: definitie van het conceptschema vcro."@nl .
-<https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro> <http://www.w3.org/2004/02/skos/core#hasTopConcept> <https://data.omgeving.vlaanderen.be/id/concept/vcro/voorbeeld> .
-<https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro> <http://www.w3.org/2004/02/skos/core#note> "TODO: definitie van het conceptschema vcro."@nl .
-<https://data.omgeving.vlaanderen.be/id/conceptscheme/vcro> <http://www.w3.org/2004/02/skos/core#prefLabel> "conceptschema vcro"@nl .

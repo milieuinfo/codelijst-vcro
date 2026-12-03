@@ -607,34 +607,6 @@
             "topConceptOf": "conceptscheme:vcro/procedurekenmerken"
         },
         {
-            "id": "concept:voorbeeld",
-            "_type": [
-                "skos:Concept"
-            ],
-            "definition": "TODO: voorbeeldconcept; vervang door de eigenlijke concepten.",
-            "inScheme": "conceptscheme:vcro",
-            "code": "voorbeeld",
-            "note": [
-                "TODO: voorbeeldconcept; vervang door de eigenlijke concepten."
-            ],
-            "prefLabel": "voorbeeldconcept",
-            "topConceptOf": "conceptscheme:vcro"
-        },
-        {
-            "id": "conceptscheme:vcro",
-            "_type": [
-                "skos:ConceptScheme"
-            ],
-            "definition": "TODO: definitie van het conceptschema vcro.",
-            "hasTopConcept": [
-                "concept:voorbeeld"
-            ],
-            "note": [
-                "TODO: definitie van het conceptschema vcro."
-            ],
-            "prefLabel": "conceptschema vcro"
-        },
-        {
             "id": "conceptscheme:vcro/procedurekenmerken",
             "_type": [
                 "skos:ConceptScheme"

@@ -162,21 +162,9 @@ procedurekenmerken:verscherpte-natuurtoets a skos:Concept;
     skos:note "Een verplichte beoordeling die onderzoekt of een vergunningsplichtige activiteit onvermijdbare en onherstelbare schade kan veroorzaken aan de natuurlijke kenmerken van een gebied binnen het Vlaams Ecologisch Netwerk."@nl;
     skos:prefLabel "Verscherpte natuurtoets"@nl;
     skos:topConceptOf conceptscheme_vcro:procedurekenmerken.
-concept:voorbeeld a skos:Concept;
-    skos:definition "TODO: voorbeeldconcept; vervang door de eigenlijke concepten."@nl;
-    skos:inScheme conceptscheme:vcro;
-    skos:notation "voorbeeld";
-    skos:note "TODO: voorbeeldconcept; vervang door de eigenlijke concepten."@nl;
-    skos:prefLabel "voorbeeldconcept"@nl;
-    skos:topConceptOf conceptscheme:vcro.
 conceptscheme_vcro:procedurekenmerken a skos:ConceptScheme;
     skos:definition "Kenmerken van de procedure van een ruimtelijk plan."@nl;
     skos:hasTopConcept procedurekenmerken:bevat-planologische-compensatie, procedurekenmerken:delegatie, procedurekenmerken:gebruikersschade, procedurekenmerken:grensoverschrijdende-effecten, procedurekenmerken:herneming, procedurekenmerken:kapitaalschade, procedurekenmerken:onteigening, procedurekenmerken:overeenkomst, procedurekenmerken:passende-beoordeling, procedurekenmerken:planbaten, procedurekenmerken:planschade, procedurekenmerken:recht-van-voorkoop, procedurekenmerken:ruimtelijk-veiligheidsrapport, procedurekenmerken:vereist-planologische-compensatie, procedurekenmerken:verordening, procedurekenmerken:verscherpte-natuurtoets;
     skos:note "Kenmerken van de procedure van een ruimtelijk plan."@nl, "Voorheen benoemd als voorkomende gevallen."@nl;
     skos:prefLabel "procedurekenmerken"@nl;
     skos:scopeNote "Voorheen benoemd als voorkomende gevallen."@nl.
-conceptscheme:vcro a skos:ConceptScheme;
-    skos:definition "TODO: definitie van het conceptschema vcro."@nl;
-    skos:hasTopConcept concept:voorbeeld;
-    skos:note "TODO: definitie van het conceptschema vcro."@nl;
-    skos:prefLabel "conceptschema vcro"@nl.

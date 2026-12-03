@@ -21,7 +21,6 @@ skos:
 source:
   path: ./source/
   codelijst_csv:
-    - codelijst-source.csv
     - codelijst-procedurekenmerken-source.csv
   context: context.json
 dcat:
