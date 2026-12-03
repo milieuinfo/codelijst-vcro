@@ -1,0 +1,4 @@
+_id,_type,topConceptOf,inScheme,prefLabel,altLabel,notation,definition,scopeNote,broader,exactMatch,closeMatch,seeAlso
+,,,,,,,,,,,,
+conceptscheme:vcro,skos:ConceptScheme,,,conceptschema vcro,,,TODO: definitie van het conceptschema vcro.,,,,,
+voorbeeld,skos:Concept,conceptscheme:vcro,conceptscheme:vcro,voorbeeldconcept,,voorbeeld,TODO: voorbeeldconcept; vervang door de eigenlijke concepten.,,,,,

@@ -1,0 +1,326 @@
+{
+  "accessRights": {
+    "@id": "http://purl.org/dc/terms/accessRights",
+    "@type": "@id"
+  },
+  "accessURL": {
+    "@id": "http://www.w3.org/ns/dcat#accessURL",
+    "@type": "@id"
+  },
+  "alternative": {
+    "@id": "http://purl.org/dc/terms/alternative",
+    "@language": "nl"
+  },
+  "altLabel": {
+    "@id": "http://www.w3.org/2004/02/skos/core#altLabel",
+    "@language": "nl"
+  },
+  "availableGraphs": {
+    "@id": "http://www.w3.org/ns/sparql-service-description#availableGraphs",
+    "@type": "@id"
+  },
+  "broader": {
+    "@id": "http://www.w3.org/2004/02/skos/core#broader",
+    "@type": "@id"
+  },
+  "broaderTransitive": {
+    "@id": "http://www.w3.org/2004/02/skos/core#broaderTransitive",
+    "@type": "@id"
+  },
+  "broadMatch": {
+    "@id": "http://www.w3.org/2004/02/skos/core#broadMatch",
+    "@type": "@id"
+  },
+  "closeMatch": {
+    "@id": "http://www.w3.org/2004/02/skos/core#closeMatch",
+    "@type": "@id"
+  },
+  "code": {
+    "@id": "http://www.w3.org/2004/02/skos/core#notation"
+  },
+  "contact": {
+    "@id": "http://www.w3.org/ns/dcat#contactPoint",
+    "@type": "@id"
+  },
+  "contactPoint": {
+    "@id": "http://www.w3.org/ns/dcat#contactPoint",
+    "@type": "@id"
+  },
+  "dataset": {
+    "@id": "http://www.w3.org/ns/dcat#dataset",
+    "@type": "@id"
+  },
+  "dct_type": {
+    "@id": "http://purl.org/dc/terms/type",
+    "@type": "@id",
+    "@container": "@set"
+  },
+  "defaultDataset": {
+    "@id": "http://www.w3.org/ns/sparql-service-description#defaultDataset",
+    "@type": "@id"
+  },
+  "defaultGraph": {
+    "@id": "http://www.w3.org/ns/sparql-service-description#defaultGraph",
+    "@type": "@id"
+  },
+  "definition": {
+    "@id": "http://www.w3.org/2004/02/skos/core#definition",
+    "@language": "nl"
+  },
+  "description": {
+    "@id": "http://purl.org/dc/terms/description",
+    "@language": "nl"
+  },
+  "distribution": {
+    "@id": "http://www.w3.org/ns/dcat#distribution",
+    "@type": "@id"
+  },
+  "downloadLocation": {
+    "@id": "http://spdx.org/rdf/terms#downloadLocation",
+    "@type": "@id"
+  },
+  "downloadURL": {
+    "@id": "http://www.w3.org/ns/dcat#downloadURL",
+    "@type": "@id"
+  },
+  "endpointDescription": {
+    "@id": "http://www.w3.org/ns/dcat#endpointDescription",
+    "@type": "@id"
+  },
+  "endpoint": {
+    "@id": "http://www.w3.org/ns/sparql-service-description#endpoint",
+    "@type": "@id"
+  },
+  "endpointURL": {
+    "@id": "http://www.w3.org/ns/dcat#endpointURL",
+    "@type": "@id"
+  },
+  "exactMatch": {
+    "@id": "http://www.w3.org/2004/02/skos/core#exactMatch",
+    "@type": "@id"
+  },
+  "feature": {
+    "@id": "http://www.w3.org/ns/sparql-service-description#feature",
+    "@type": "@id"
+  },
+  "format": {
+    "@id": "http://purl.org/dc/terms/format",
+    "@type": "@id"
+  },
+  "graph": {
+    "@id": "@graph"
+  },
+  "hasTopConcept": {
+    "@id": "http://www.w3.org/2004/02/skos/core#hasTopConcept",
+    "@type": "@id",
+    "@container": "@set"
+  },
+  "hasVersion": {
+    "@id": "http://purl.org/dc/terms/hasVersion",
+    "@type": "@id"
+  },
+  "identifier": {
+    "@id": "http://purl.org/dc/terms/identifier",
+    "@type": "@id"
+  },
+  "uri": {
+    "@id": "@id",
+    "@type": "@id"
+  },
+  "_id": {
+    "@id": "@id",
+    "@type": "@id"
+  },
+  "id": {
+    "@id": "@id",
+    "@type": "@id"
+  },
+  "inScheme": {
+    "@id": "http://www.w3.org/2004/02/skos/core#inScheme",
+    "@type": "@id"
+  },
+  "isDeelVan": {
+    "@id": "http://purl.org/dc/terms/isPartOf",
+    "@type": "@id"
+  },
+  "isReferencedBy": {
+    "@id": "http://purl.org/dc/terms/isReferencedBy",
+    "@type": "@id"
+  },
+  "issued": {
+    "@id": "http://purl.org/dc/terms/issued",
+    "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+  },
+  "isVersionOf": {
+    "@id": "http://purl.org/dc/terms/isVersionOf",
+    "@type": "@id"
+  },
+  "label": {
+    "@id": "http://www.w3.org/2000/01/rdf-schema#label",
+    "@language": "nl"
+  },
+  "landingPage": {
+    "@id": "http://www.w3.org/ns/dcat#landingPage",
+    "@type": "@id"
+  },
+  "accrualPeriodicity": {
+    "@id": "http://purl.org/dc/terms/accrualPeriodicity",
+    "@type": "@id"
+  },
+  "license": {
+    "@id": "http://purl.org/dc/terms/license",
+    "@type": "@id"
+  },
+  "mappingRelation": {
+    "@id": "http://www.w3.org/2004/02/skos/core#mappingRelation",
+    "@type": "@id"
+  },
+  "mediaType": {
+    "@id": "http://www.w3.org/ns/dcat#mediaType",
+    "@type": "@id"
+  },
+  "member": {
+    "@id": "http://www.w3.org/2004/02/skos/core#member",
+    "@type": "@id"
+  },
+  "namedGraph": {
+    "@id": "http://www.w3.org/ns/sparql-service-description#namedGraph",
+    "@type": "@id"
+  },
+  "name": {
+    "@id": "http://spdx.org/rdf/terms#name"
+  },
+  "narrower": {
+    "@id": "http://www.w3.org/2004/02/skos/core#narrower",
+    "@type": "@id",
+    "@container": "@set"
+  },
+  "narrowerTransitive": {
+    "@id": "http://www.w3.org/2004/02/skos/core#narrowerTransitive",
+    "@type": "@id",
+    "@container": "@set"
+  },
+  "narrowMatch": {
+    "@id": "http://www.w3.org/2004/02/skos/core#narrowMatch",
+    "@type": "@id",
+    "@container": "@set"
+  },
+  "notation": {
+    "@id": "http://www.w3.org/2004/02/skos/core#notation"
+  },
+  "note": {
+    "@id": "http://www.w3.org/2004/02/skos/core#note",
+    "@language": "nl",
+    "@container" : "@set"
+  },
+  "packageName": {
+    "@id": "http://spdx.org/rdf/terms#packageName"
+  },
+  "page": {
+    "@id": "http://xmlns.com/foaf/0.1/page",
+    "@type": "@id"
+  },
+  "prefLabel": {
+    "@id": "http://www.w3.org/2004/02/skos/core#prefLabel",
+    "@language": "nl"
+  },
+  "provenance": {
+    "@id": "http://purl.org/dc/terms/provenance"
+  },
+  "publisher": {
+    "@id": "http://purl.org/dc/terms/publisher",
+    "@type": "@id"
+  },
+  "references": {
+    "@id": "http://purl.org/dc/terms/references",
+    "@type": "@id"
+  },
+  "relation": {
+    "@id": "http://purl.org/dc/terms/relation",
+    "@type": "@id"
+  },
+  "resultFormat": {
+    "@id": "http://www.w3.org/ns/sparql-service-description#resultFormat",
+    "@type": "@id"
+  },
+  "rightsHolder": {
+    "@id": "http://purl.org/dc/terms/rightsHolder",
+    "@type": "@id"
+  },
+  "rootResource": {
+    "@id": "http://rdfs.org/ns/void#rootResource",
+    "@type": "@id"
+  },
+  "scopeNote": {
+    "@id": "http://www.w3.org/2004/02/skos/core#scopeNote",
+    "@language": "nl"
+  },
+  "seeAlso": {
+    "@id": "http://www.w3.org/2000/01/rdf-schema#seeAlso",
+    "@type": "@id"
+  },
+  "semanticRelation": {
+    "@id": "http://www.w3.org/2004/02/skos/core#semanticRelation",
+    "@type": "@id",
+    "@container": "@set"
+  },
+  "servesDataset": {
+    "@id": "http://www.w3.org/ns/dcat#servesDataset",
+    "@type": "@id"
+  },
+  "service": {
+    "@id": "http://www.w3.org/ns/dcat#service",
+    "@type": "@id"
+  },
+  "source": {
+    "@id": "http://purl.org/dc/terms/source",
+    "@type": "@id"
+  },
+  "sparql-service-description-graph": {
+    "@id": "http://www.w3.org/ns/sparql-service-description#graph",
+    "@type": "@id"
+  },
+  "sparql-service-description-name": {
+    "@id": "http://www.w3.org/ns/sparql-service-description#name",
+    "@type": "@id"
+  },
+  "spatial": {
+    "@id": "http://purl.org/dc/terms/spatial",
+    "@type": "@id"
+  },
+  "subject": {
+    "@id": "http://purl.org/dc/terms/subject",
+    "@type": "@id"
+  },
+  "supportedLanguage": {
+    "@id": "http://www.w3.org/ns/sparql-service-description#supportedLanguage",
+    "@type": "@id"
+  },
+  "temporal": {
+    "@id": "http://purl.org/dc/terms/temporal",
+    "@type": "@id"
+  },
+  "theme": {
+    "@id": "http://www.w3.org/ns/dcat#theme",
+    "@type": "@id"
+  },
+  "title": {
+    "@id": "http://purl.org/dc/terms/title",
+    "@language": "nl"
+  },
+  "topConceptOf": {
+    "@id": "http://www.w3.org/2004/02/skos/core#topConceptOf",
+    "@type": "@id"
+  },
+  "_type": {
+    "@id": "@type",
+    "@type": "@id",
+    "@container": "@set"
+  },
+  "version": {
+    "@id": "http://www.w3.org/2002/07/owl#versionInfo"
+  },
+  "versionInfo": {
+    "@id": "http://spdx.org/rdf/terms#versionInfo"
+  }
+}
