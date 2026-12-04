@@ -32,7 +32,8 @@ omg_ont:vcro-ap-constraints
     xkos:belongsTo  omg_dataset:codelijst-vcro ;
     xhv:last        omg_voc:vcro-ap-constraints ;
     owl:sameAs      omg_voc:vcro-ap-constraints ;
-    owl:versionInfo "Versie 0.1.0"@en .
+    dct:modified    "2026-12-04"^^xsd:date ;
+    owl:versionInfo "Versie 0.2.0"@en .
 
 
 omg_voc:vcro-ap-constraints
@@ -49,30 +50,31 @@ omg_ag_cl:creator
     foaf:mbox <mailto:geert.vanhaute@vlaanderen.be>.
 
 # Node Shapes
+
+ons:resource
+    a                   sh:NodeShape ;
+    rdfs:label          "bron"@en ;
+    sh:name             "bron"@en ;
+    sh:description      "Elke bron in de codelijst is ofwel een concept ofwel een conceptschema, en heeft precies 1 type. Andere bronnen (bv. collecties) komen niet voor."@en ;
+    rdfs:isDefinedBy    omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
+    sh:targetSubjectsOf rdf:type, skos:prefLabel, skos:altLabel, skos:notation, skos:definition,
+                        skos:note, skos:scopeNote, skos:inScheme, skos:topConceptOf, skos:hasTopConcept ;
+    sh:property         omg_ps:resource_rdf_type .
+
+
 ons:schema
     a                sh:NodeShape ;
     rdfs:label       "conceptschema"@en ;
     sh:name          "conceptschema"@en ;
     sh:description   "Een schema waarbinnen de concepten van een codelijst in verband met de VCRO gedefinieerd zijn"@en ;
     rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
-    sh:property      omg_ps:conceptscheme_prefLabel, omg_ps:schema_hasTopConcept,
-                     omg_ps:definition, omg_ps:scopeNote, omg_ps:rdf_type;
-
+    sh:nodeKind      sh:IRI ;
+    sh:pattern       "^https://data\\.omgeving\\.vlaanderen\\.be/id/conceptscheme/vcro/[a-z]+(-[a-z]+)*$" ;
+    sh:closed        true ;
+    sh:property      omg_ps:conceptscheme_rdf_type, omg_ps:conceptscheme_prefLabel,
+                     omg_ps:schema_hasTopConcept, omg_ps:schema_concepts,
+                     omg_ps:definition, omg_ps:scopeNote, omg_ps:conceptscheme_note ;
     sh:targetClass   skos:ConceptScheme .
-
-
-
-ons:collection
-    a                sh:NodeShape ;
-    rdfs:label       "verzameling"@en ;
-    sh:name          "verzameling"@en ;
-    sh:description   "Verzamelingen bundelen concepten met gelijkaardige eigenschappen."@en ;
-    rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
-    sh:property      omg_ps:prefLabel, omg_ps:collection_member,
-                     omg_ps:inScheme, omg_ps:rdf_type;
-
-    sh:targetClass   skos:Collection .
-
 
 
 ons:concept
@@ -81,27 +83,51 @@ ons:concept
     sh:name          "concept"@en ;
     sh:description   "Een concept uit een van de codelijsten in verband met de VCRO."@en ;
     rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
-    sh:property      omg_ps:notation, omg_ps:inScheme,
-                     omg_ps:references, omg_ps:definition,
-                     omg_ps:prefLabel, omg_ps:theme,
-                     omg_ps:topConceptOf, omg_ps:altLabel,
-                     omg_ps:rdf_type, omg_ps:note, omg_ps:scopeNote ;
-
+    sh:nodeKind      sh:IRI ;
+    sh:pattern       "^https://data\\.omgeving\\.vlaanderen\\.be/id/concept/vcro/[a-z]+(-[a-z]+)*/[a-z]+(-[a-z]+)*$" ;
+    sh:closed        true ;
+    sh:property      omg_ps:concept_rdf_type, omg_ps:notation, omg_ps:inScheme,
+                     omg_ps:topConceptOf, omg_ps:prefLabel, omg_ps:altLabel,
+                     omg_ps:definition, omg_ps:scopeNote, omg_ps:note ;
     sh:targetClass   skos:Concept .
-
 
 
 # Property Shapes
 
-omg_ps:rdf_type
+omg_ps:resource_rdf_type
     a                sh:PropertyShape ;
     rdfs:label       "rdf type"@en ;
     sh:name          "rdf type"@en ;
-    sh:description   "Aanduiding dat een bron een instantie van een bepaalde klasse is."@en ;
+    sh:description   "Aanduiding dat een bron een instantie van een bepaalde klasse is: precies 1 type, skos:Concept of skos:ConceptScheme."@en ;
     rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
-
-    sh:minCount      1 ;
     sh:nodeKind      sh:IRI ;
+    sh:in            ( skos:Concept skos:ConceptScheme ) ;
+    sh:minCount      1 ;
+    sh:maxCount      1 ;
+    sh:path          rdf:type .
+
+omg_ps:concept_rdf_type
+    a                sh:PropertyShape ;
+    rdfs:label       "rdf type"@en ;
+    sh:name          "rdf type"@en ;
+    sh:description   "Aanduiding dat een bron een instantie van een bepaalde klasse is: een concept heeft enkel het type skos:Concept."@en ;
+    rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
+    sh:nodeKind      sh:IRI ;
+    sh:in            ( skos:Concept ) ;
+    sh:minCount      1 ;
+    sh:maxCount      1 ;
+    sh:path          rdf:type .
+
+omg_ps:conceptscheme_rdf_type
+    a                sh:PropertyShape ;
+    rdfs:label       "rdf type"@en ;
+    sh:name          "rdf type"@en ;
+    sh:description   "Aanduiding dat een bron een instantie van een bepaalde klasse is: een conceptschema heeft enkel het type skos:ConceptScheme."@en ;
+    rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
+    sh:nodeKind      sh:IRI ;
+    sh:in            ( skos:ConceptScheme ) ;
+    sh:minCount      1 ;
+    sh:maxCount      1 ;
     sh:path          rdf:type .
 
 
@@ -109,89 +135,56 @@ omg_ps:topConceptOf
     a                sh:PropertyShape ;
     rdfs:label       "topconcept van"@en ;
     sh:name          "topconcept van"@en ;
-    sh:description   "De relatie tussen een concept en het schema, waarvan het een topconcept is."@en ;
+    sh:description   "De relatie tussen een concept en het schema, waarvan het een topconcept is. Elk concept is een topconcept van het schema waarin het zit (er is geen hiërarchie)."@en ;
     rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
     sh:class         skos:ConceptScheme ;
+    sh:equals        skos:inScheme ;
+    sh:minCount      1 ;
     sh:maxCount      1 ;
     sh:nodeKind      sh:IRI ;
     sh:path          skos:topConceptOf .
-
-
-omg_ps:theme
-        a                sh:PropertyShape ;
-    rdfs:label       "thema"@en ;
-    sh:name          "thema"@en ;
-    sh:description   "De relatie naar een europees thema"@en ;
-    rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
-    sh:nodeKind      sh:IRI ;
-    sh:path          dcat:theme .
-
-#omg_ps:narrower
-#    a                sh:PropertyShape ;
-#    rdfs:label       "specifieker concept"@en ;
-#    sh:name          "specifieker concept"@en ;
-#    sh:description   "De relatie tussen een concept en een nauwer, specifieker concept binnen hetzelfde schema."@en ;
-#    rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
-#    sh:class         skos:Concept ;
-#    sh:nodeKind      sh:IRI ;
-#    sh:path          skos:narrower .
-
-#omg_ps:broader
-#    a                sh:PropertyShape ;
-#    rdfs:label       "breder concept"@en ;
-#    sh:name          "breder concept"@en ;
-#    sh:description   "De relatie tussen een concept en een breder, minder specifiek concept binnen hetzelfde schema."@en ;
-#    rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
-#    sh:class         skos:Concept ;
-#    sh:maxCount      1 ;
-#    sh:nodeKind      sh:IRI ;
-#    sh:path          skos:broader .
 
 
 omg_ps:altLabel
     a                sh:PropertyShape ;
     rdfs:label       "alternatief label"@en ;
     sh:name          "alternatief label"@en ;
-    sh:description   "Een alternatief lexicaal label voor een bepaalde bron."@en ;
+    sh:description   "Een alternatief lexicaal label in de Nederlandse taal, verschillend van het voorkeurslabel. Hoogstens 1 alternatief label is toegelaten."@en ;
     rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
     sh:datatype      rdf:langString ;
-    sh:languageIn    ( "nl" "en" ) ;
+    sh:languageIn    ( "nl" ) ;
+    sh:maxCount      1 ;
+    sh:minLength     1 ;
+    sh:pattern       "^\\S(.*\\S)?$" ;
+    sh:flags         "s" ;
+    sh:disjoint      skos:prefLabel ;
     sh:nodeKind      sh:Literal ;
     sh:path          skos:altLabel .
 
-omg_ps:collection_member
-    a                sh:PropertyShape ;
-    rdfs:label       "onderdeel"@en ;
-    sh:name          "onderdeel"@en ;
-    sh:description   "Een collectie heeft minstens 1 onderdeel."@en ;
-    rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
-    sh:class         skos:Concept ;
-    sh:minCount      1 ;
-    sh:nodeKind      sh:IRI ;
-    sh:path          skos:member .
+omg_ps:unique_altLabel
+    a                  sh:PropertyShape ;
+    rdfs:label         "uniek alternatief label"@en ;
+    sh:name            "uniek alternatief label"@en ;
+    sh:description     "Een alternatief label wordt slechts door 1 concept gebruikt en is geen voorkeurslabel van een (ander) concept."@en ;
+    rdfs:isDefinedBy   omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
+    sh:targetObjectsOf skos:altLabel ;
+    sh:path            [ sh:alternativePath ( [ sh:inversePath skos:altLabel ] [ sh:inversePath skos:prefLabel ] ) ] ;
+    sh:nodeKind        sh:IRI ;
+    sh:minCount        1 ;
+    sh:maxCount        1 .
 
-
-
-#omg_ps:exactMatch
-#    a                sh:PropertyShape ;
-#    rdfs:label       "heeft exacte overeenkomst"@en ;
-#    sh:name          "heeft exacte overeenkomst"@en ;
-#    sh:description   "skos:exactMatch wordt gebruikt om twee concepten te koppelen, wat aangeeft dat er een hoge mate van vertrouwen bestaat dat de concepten onderling uitwisselbaar kunnen worden gebruikt in een breed scala aan toepassingen voor het ophalen van informatie. skos:exactMatch is een transitieve eigenschap en is een subeigenschap van skos:closeMatch"@en ;
-#    rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
-#    sh:nodeKind      sh:IRI ;
-#    sh:path          skos:exactMatch .
 
 omg_ps:notation
     a                sh:PropertyShape ;
     rdfs:label       "notatie"@en ;
     sh:name          "notatie"@en ;
-    sh:description   "Een notatie, ook wel classificatiecode genoemd, is een reeks tekens die wordt gebruikt om een concept op unieke wijze te identificeren binnen de context van dit schema."@en ;
+    sh:description   "Een notatie, ook wel classificatiecode genoemd, is een reeks tekens die wordt gebruikt om een concept op unieke wijze te identificeren binnen de context van dit schema. De notatie bestaat uit hoofdletters, woorden gescheiden door een underscore (bv. PASSENDE_BEOORDELING)."@en ;
     rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
     sh:datatype      xsd:string ;
+    sh:pattern       "^[A-Z]+(_[A-Z]+)*$" ;
     sh:maxCount      1 ;
     sh:minCount      1 ;
     sh:nodeKind      sh:Literal ;
-    sh:property      omg_ps:unique_notation ;
     sh:path          skos:notation .
 
 omg_ps:unique_notation
@@ -206,6 +199,7 @@ omg_ps:unique_notation
     sh:minCount        1 ;
     sh:maxCount        1 .
 
+
 omg_ps:schema_hasTopConcept
     a                sh:PropertyShape ;
     rdfs:label       "heeft topconcept"@en ;
@@ -217,27 +211,30 @@ omg_ps:schema_hasTopConcept
     sh:nodeKind      sh:IRI ;
     sh:path          skos:hasTopConcept .
 
-
-omg_ps:references
+omg_ps:schema_concepts
     a                sh:PropertyShape ;
-    rdfs:label       "wordt vermeld in"@en ;
-    sh:name          "wordt vermeld in"@en ;
-    sh:description   "Verwijzing naar een bron waarin het concept vermeld wordt."@en ;
+    rdfs:label       "bevat concept"@en ;
+    sh:name          "bevat concept"@en ;
+    sh:description   "Een conceptschema bevat minstens 1 concept (inverse van skos:inScheme)."@en ;
     rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
+    sh:class         skos:Concept ;
+    sh:minCount      1 ;
     sh:nodeKind      sh:IRI ;
-    sh:path          dct:references .
+    sh:path          [ sh:inversePath skos:inScheme ] .
+
 
 omg_ps:definition
     a                sh:PropertyShape ;
     rdfs:label       "definitie"@en ;
     sh:name          "definitie"@en ;
-    sh:description   "Een uitspraak over de betekenis van het concept, de collectie of het schema."@en ;
+    sh:description   "Een uitspraak over de betekenis van het concept of het schema, in de Nederlandse taal. Precies 1 definitie, die begint met een hoofdletter en eindigt met een punt."@en ;
     rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
     sh:datatype      rdf:langString ;
-    sh:languageIn    ( "nl" "en" ) ;
-    sh:uniqueLang    true ;
-    sh:maxCount      2 ;
+    sh:languageIn    ( "nl" ) ;
+    sh:maxCount      1 ;
     sh:minCount      1 ;
+    sh:pattern       "^[A-ZÀ-Ý].*\\S\\.$" ;
+    sh:flags         "s" ;
     sh:nodeKind      sh:Literal ;
     sh:path          skos:definition .
 
@@ -245,10 +242,14 @@ omg_ps:scopeNote
     a                sh:PropertyShape ;
     rdfs:label       "toepassingsnota"@en ;
     sh:name          "toepassingsnota"@en ;
-    sh:description   "Een toelichting bij het bedoelde gebruik of de reikwijdte van het concept of het schema."@en ;
+    sh:description   "Een toelichting bij het bedoelde gebruik of de reikwijdte van het concept of het schema, in de Nederlandse taal. Hoogstens 1 toepassingsnota, verschillend van de definitie."@en ;
     rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
     sh:datatype      rdf:langString ;
-    sh:languageIn    ( "nl" "en" ) ;
+    sh:languageIn    ( "nl" ) ;
+    sh:maxCount      1 ;
+    sh:pattern       "^\\S(.*\\S)?$" ;
+    sh:flags         "s" ;
+    sh:disjoint      skos:definition ;
     sh:nodeKind      sh:Literal ;
     sh:path          skos:scopeNote .
 
@@ -256,10 +257,25 @@ omg_ps:note
     a                sh:PropertyShape ;
     rdfs:label       "note"@en ;
     sh:name          "note"@en ;
-    sh:description   "Een uitspraak over de betekenis van het concept, de collectie of het schema."@en ;
+    sh:description   "Een nota bij het concept, in de Nederlandse taal. De nota's worden afgeleid uit de definitie en de toepassingsnota (skos:definition en skos:scopeNote zijn subproperties van skos:note): minstens 1, hoogstens 2."@en ;
     rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
     sh:datatype      rdf:langString ;
-    sh:languageIn    ( "nl" "en" ) ;
+    sh:languageIn    ( "nl" ) ;
+    sh:minCount      1 ;
+    sh:maxCount      2 ;
+    sh:nodeKind      sh:Literal ;
+    sh:path          skos:note .
+
+omg_ps:conceptscheme_note
+    a                sh:PropertyShape ;
+    rdfs:label       "note"@en ;
+    sh:name          "note"@en ;
+    sh:description   "Een nota bij het conceptschema, in de Nederlandse taal. De nota's worden afgeleid uit de definitie en de toepassingsnota (skos:definition en skos:scopeNote zijn subproperties van skos:note): minstens 1, hoogstens 2."@en ;
+    rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
+    sh:datatype      rdf:langString ;
+    sh:languageIn    ( "nl" ) ;
+    sh:minCount      1 ;
+    sh:maxCount      2 ;
     sh:nodeKind      sh:Literal ;
     sh:path          skos:note .
 
@@ -267,29 +283,54 @@ omg_ps:prefLabel
     a                sh:PropertyShape ;
     rdfs:label       "voorkeurslabel"@en ;
     sh:name          "voorkeurslabel"@en ;
-    sh:description   "Het voorkeurslabel in de Nederlandse taal. Slechts 1 voorkeurslabel is toegelaten."@en ;
+    sh:description   "Het voorkeurslabel in de Nederlandse taal, beginnend met een hoofdletter. Slechts 1 voorkeurslabel is toegelaten."@en ;
     rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
     sh:datatype      rdf:langString ;
     sh:languageIn    ( "nl" ) ;
     sh:maxCount      1 ;
     sh:minCount      1 ;
+    sh:pattern       "^[A-ZÀ-Ý](.*\\S)?$" ;
+    sh:flags         "s" ;
     sh:nodeKind      sh:Literal ;
     sh:path          skos:prefLabel .
-
 
 omg_ps:conceptscheme_prefLabel
     a                sh:PropertyShape ;
     rdfs:label       "voorkeurslabel"@en ;
     sh:name          "voorkeurslabel"@en ;
-    sh:description   "Het voorkeurslabel."@en ;
+    sh:description   "Het voorkeurslabel van het conceptschema in de Nederlandse taal: kleine letters, woorden gescheiden door een koppelteken (gelijk aan het laatste segment van de URI). Slechts 1 voorkeurslabel is toegelaten."@en ;
     rdfs:isDefinedBy omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
     sh:datatype      rdf:langString ;
-    sh:languageIn    ( "en" "nl" ) ;
-    sh:uniqueLang true ;
-    sh:maxCount      2 ;
+    sh:languageIn    ( "nl" ) ;
+    sh:maxCount      1 ;
     sh:minCount      1 ;
+    sh:pattern       "^[a-z]+(-[a-z]+)*$" ;
     sh:nodeKind      sh:Literal ;
     sh:path          skos:prefLabel .
+
+omg_ps:unique_prefLabel
+    a                  sh:PropertyShape ;
+    rdfs:label         "uniek voorkeurslabel"@en ;
+    sh:name            "uniek voorkeurslabel"@en ;
+    sh:description     "Een voorkeurslabel wordt slechts door 1 bron gebruikt."@en ;
+    rdfs:isDefinedBy   omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
+    sh:targetObjectsOf skos:prefLabel ;
+    sh:path            [ sh:inversePath skos:prefLabel ] ;
+    sh:nodeKind        sh:IRI ;
+    sh:minCount        1 ;
+    sh:maxCount        1 .
+
+omg_ps:unique_definition
+    a                  sh:PropertyShape ;
+    rdfs:label         "unieke definitie"@en ;
+    sh:name            "unieke definitie"@en ;
+    sh:description     "Een definitie wordt slechts door 1 bron gebruikt."@en ;
+    rdfs:isDefinedBy   omg_ont:vcro-ap-constraints, omg_voc:vcro-ap-constraints ;
+    sh:targetObjectsOf skos:definition ;
+    sh:path            [ sh:inversePath skos:definition ] ;
+    sh:nodeKind        sh:IRI ;
+    sh:minCount        1 ;
+    sh:maxCount        1 .
 
 omg_ps:inScheme
     a                sh:PropertyShape ;
